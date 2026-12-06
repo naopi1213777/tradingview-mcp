@@ -344,11 +344,15 @@ The key flag: `--remote-debugging-port=9222`
 ## Testing
 
 ```bash
-# Requires TradingView running with --remote-debugging-port=9222
-npm test
+npm run test:unit
 ```
 
-`npm test` includes account-facing E2E operations; use it only with a deliberately prepared target. The focused checks and their recorded scope are described in [dependency verification](docs/dependency-verification.md).
+The unit suite uses synthetic inputs and local fake connections. It can run offline and is the suite used in CI.
+
+- `npm run test:integration:pine` runs three direct API cases and two CLI cases against TradingView's live Pine compilation service.
+- `npm run test:e2e` runs account-facing tests and requires a deliberately prepared TradingView Desktop target running with `--remote-debugging-port=9222`.
+
+`npm test` and `npm run test:verbose` include the direct Pine cases and Desktop E2E. `npm run test:all` also includes the live CLI cases. `npm run test:cli` includes the live CLI cases alongside the CLI unit tests. See [dependency verification](docs/dependency-verification.md) for the focused checks and their scope.
 
 ## Architecture
 
