@@ -349,10 +349,10 @@ npm run test:unit
 
 The unit suite uses synthetic inputs and local fake connections. It can run offline and is the suite used in CI.
 
-- `npm run test:integration:pine` runs the three live Pine compilation cases and requires access to TradingView's Pine compilation service.
+- `npm run test:integration:pine` runs three direct API cases and two CLI cases against TradingView's live Pine compilation service.
 - `npm run test:e2e` runs account-facing tests and requires a deliberately prepared TradingView Desktop target running with `--remote-debugging-port=9222`.
 
-`npm test`, `npm run test:all` and `npm run test:verbose` include both live suites. See [dependency verification](docs/dependency-verification.md) for the focused checks and their scope.
+`npm test` and `npm run test:verbose` include the direct Pine cases and Desktop E2E. `npm run test:all` also includes the live CLI cases. `npm run test:cli` includes the live CLI cases alongside the CLI unit tests. See [dependency verification](docs/dependency-verification.md) for the focused checks and their scope.
 
 ## Architecture
 
